@@ -5,6 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14110f">
 <meta name="color-scheme" content="dark">
+
+<link rel="manifest" href="/afinador-guitarra/manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Afinador">
+<link rel="apple-touch-icon" href="/afinador-guitarra/icon-192.png">
+
+<script>
+  // Registrar Service Worker
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/afinador-guitarra/sw.js')
+        .then(reg => console.log('SW registrado:', reg.scope))
+        .catch(err => console.log('SW error:', err));
+    });
+  }
+</script>
+
+  
 <title>Afinador</title>
 <style>
 :root{--bg:#14110f;--panel:#201b17;--line:#3a322b;--txt:#f3ece3;--dim:#9a8f83;--ok:#5ee0a0;--mid:#f2b441;--bad:#ff6b5a;--c:var(--dim)}
